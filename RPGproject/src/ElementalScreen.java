@@ -32,18 +32,19 @@ public class ElementalScreen extends RPGPanel implements ActionListener {
         titleLabel = new JLabel("Elemental Game");
         titleLabel.setFont(new Font("Arial",Font.BOLD,(int)(yScale*70)));
         titleLabel.setForeground(Color.BLUE);
-        titleLabel.setBounds((int)(xScale*735),(int)(yScale*50),(int)(xScale*700),(int)(yScale*70));
+        titleLabel.setBounds((int)(xScale*735),(int)(yScale*50),(int)(xScale*850),(int)(yScale*90));
 
         statusLabel = new JLabel("Player: "+scores[0][0]+" "+scores[0][1]+" "+scores[0][2]+" Computer: "+
                 scores[1][0]+" "+scores[1][1]+" "+scores[1][2]);
         statusLabel.setFont(new Font("Arial",Font.BOLD,(int)(yScale*35)));
-        statusLabel.setBounds((int)(xScale*735),(int)(yScale*130),(int)(xScale*600),(int)(yScale*50));
+        statusLabel.setBounds((int)(xScale*735),(int)(yScale*130),(int)(xScale*850),(int)(yScale*50));
 
         playerCards = new JButton[5];
         computerCards = new JButton[5];
         for(int card=0;card< playerCards.length;card++) {
             playerCards[card] = new JButton();
-            playerCards[card].setFont(new Font("Arial",Font.BOLD,(int)(yScale*160)));
+            playerCards[card].setMargin(new Insets(0, 0, 0, 0));
+            playerCards[card].setFont(new Font("Arial",Font.BOLD,(int)(yScale*100)));
             playerCards[card].setBounds((int)(xScale*460+(xScale*200*card)),(int)(yScale*700),
                     (int)(xScale*150),(int)(yScale*200));
             playerCards[card].setActionCommand("Play"+card);
@@ -60,23 +61,27 @@ public class ElementalScreen extends RPGPanel implements ActionListener {
         }
 
         computerCard = new JButton();
+        computerCard.setMargin(new Insets(0, 0, 0, 0));
         computerCard.setBackground(Color.BLACK);
-        computerCard.setFont(new Font("Arial",Font.BOLD,(int)(yScale*80)));
+        computerCard.setFont(new Font("Arial",Font.BOLD,(int)(yScale*60)));
         computerCard.setBounds((int)(xScale*760),(int)(yScale*300),(int)(xScale*100),(int)(yScale*125));
         computerCard.setEnabled(false);
 
         playerCard = new JButton();
+        playerCard.setMargin(new Insets(0, 0, 0, 0));
         playerCard.setBackground(Color.BLACK);
-        playerCard.setFont(new Font("Arial",Font.BOLD,(int)(yScale*80)));
+        playerCard.setFont(new Font("Arial",Font.BOLD,(int)(yScale*60)));
         playerCard.setBounds((int)(xScale*1010),(int)(yScale*500),(int)(xScale*100),(int)(yScale*125));
         playerCard.setEnabled(false);
 
         JButton exitBtn = new JButton("Back");
+        exitBtn.setMargin(new Insets(0, 2, 0, 2));
         exitBtn.setBounds((int)(xScale*1800),(int)(yScale*100),(int)(xScale*100),(int)(yScale*30));
         exitBtn.setActionCommand("Exit");
         exitBtn.addActionListener(this);
 
         JButton helpBtn = new JButton("HELP");
+        helpBtn.setMargin(new Insets(0, 2, 0, 2));
         helpBtn.setBounds((int)(xScale*1800),(int)(yScale*50),(int)(xScale*100),(int)(yScale*30));
         helpBtn.setActionCommand("About");
         helpBtn.addActionListener(this);
