@@ -1,5 +1,8 @@
 //Minigame#3, Back-end class by Kai C.
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CaptureThief {
     private int[][] grid;
     private final static int player = 0;
@@ -32,15 +35,33 @@ public class CaptureThief {
             }
             count++;
         }
-        boolean thiefPlaced = false;
-        while(!thiefPlaced) {
-            randRow = (int)(Math.random()*5);
-            randCol = (int)(Math.random()*6+2);
-            if(grid[randRow][randCol] == empty && !playerWin()) {
-                grid[randRow][randCol] = computer;
-                thiefPlaced = true;
+        List<int[]> candidates = new ArrayList<>();
+        List<int[]> fallback = new ArrayList<>();
+        for(int r = 0; r < grid.length; r++) {
+            for(int c = 2; c < grid[0].length; c++) {
+                if(grid[r][c] == empty) {
+                    fallback.add(new int[]{r, c});
+                    if(hasEmptyNeighbor(r, c)) {
+                        candidates.add(new int[]{r, c});
+                    }
+                }
             }
         }
+        List<int[]> pool = !candidates.isEmpty() ? candidates : fallback;
+        int[] chosen = pool.get((int)(Math.random() * pool.size()));
+        grid[chosen[0]][chosen[1]] = computer;
+    }
+
+    private boolean hasEmptyNeighbor(int row, int col) {
+        int[][] dirs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        for(int[] d : dirs) {
+            int nr = row + d[0];
+            int nc = col + d[1];
+            if(nr >= 0 && nr < grid.length && nc >= 0 && nc < grid[0].length && grid[nr][nc] == empty) {
+                return true;
+            }
+        }
+        return false;
     }
     public void playerMove(int row, int col) {
         grid[row][col]=player;
@@ -81,120 +102,42 @@ public class CaptureThief {
                     grid[row][col]=player;
     }
     public void computerMove() {
-        int row = 0;
-        int col = 0;
+        int row = -1;
+        int col = -1;
         for(int tRow=0; tRow<grid.length; tRow++)
             for(int tCol=0; tCol<grid[0].length; tCol++)
                 if(grid[tRow][tCol]==computer) {
                     row = tRow;
                     col = tCol;
                 }
-        while(grid[row][col]==computer && !playerWin()) {
-            int randMove = (int)(Math.random()*4);
-            if(randMove==0) {
-                try {
-                    if(grid[row-1][col]==empty) {
-                        grid[row-1][col] = computer;
-                        grid[row][col] = empty;
-                    }
-                } catch(ArrayIndexOutOfBoundsException ignored) {}
+        if(row == -1) return;
+
+        int[][] dirs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        List<int[]> validMoves = new ArrayList<>();
+        for(int[] d : dirs) {
+            int nr = row + d[0];
+            int nc = col + d[1];
+            if(nr >= 0 && nr < grid.length && nc >= 0 && nc < grid[0].length && grid[nr][nc] == empty) {
+                validMoves.add(new int[]{nr, nc});
             }
-            else if(randMove==1) {
-                try {
-                    if(grid[row+1][col]==empty) {
-                        grid[row+1][col] = computer;
-                        grid[row][col] = empty;
-                    }
-                } catch(ArrayIndexOutOfBoundsException ignored) {}
-            }
-            else if(randMove==2) {
-                try {
-                    if(grid[row][col-1]==empty) {
-                        grid[row][col-1] = computer;
-                        grid[row][col] = empty;
-                    }
-                } catch(ArrayIndexOutOfBoundsException ignored) {}
-            }
-            else {
-                try {
-                    if(grid[row][col+1]==empty) {
-                        grid[row][col+1] = computer;
-                        grid[row][col] = empty;
-                    }
-                } catch (ArrayIndexOutOfBoundsException ignored) {}
-            }
+        }
+        if(!validMoves.isEmpty()) {
+            int[] next = validMoves.get((int)(Math.random() * validMoves.size()));
+            grid[next[0]][next[1]] = computer;
+            grid[row][col] = empty;
         }
     }
     public boolean playerWin() {
-        boolean weWinThese = false;
-        int row = 0;
-        int col = 0;
+        int row = -1;
+        int col = -1;
         for(int tRow=0; tRow<grid.length; tRow++)
             for(int tCol=0; tCol<grid[0].length; tCol++)
                 if(grid[tRow][tCol]==computer) {
                     row = tRow;
                     col = tCol;
                 }
-        try {
-            if(grid[row+1][col]!=empty)
-                if(grid[row-1][col]!=empty)
-                    if(grid[row][col+1]!=empty)
-                        if(grid[row][col-1]!=empty)
-                            weWinThese = true;
-        } catch(ArrayIndexOutOfBoundsException e0) {
-            try {
-                if(grid[row+1][col]!=empty && !weWinThese)
-                    if(grid[row-1][col]!=empty)
-                        if(grid[row][col+1]!=empty)
-                            weWinThese = true;
-            } catch(ArrayIndexOutOfBoundsException e1) {
-                try {
-                    if(grid[row+1][col]!=empty && !weWinThese)
-                        if(grid[row-1][col]!=empty)
-                            if(grid[row][col-1]!=empty)
-                                weWinThese = true;
-                } catch(ArrayIndexOutOfBoundsException e2) {
-                    try {
-                        if(grid[row+1][col]!=empty && !weWinThese)
-                            if(grid[row][col+1]!=empty)
-                                if(grid[row][col-1]!=empty)
-                                    weWinThese = true;
-                    } catch(ArrayIndexOutOfBoundsException e3) {
-                        try {
-                            if(grid[row-1][col]!=empty && !weWinThese)
-                                if(grid[row][col+1]!=empty)
-                                    if(grid[row][col-1]!=empty)
-                                        weWinThese = true;
-                        } catch(ArrayIndexOutOfBoundsException e4) {
-                            try {
-                                if(grid[row-1][col]!=empty && !weWinThese)
-                                    if(grid[row][col-1]!=empty)
-                                        weWinThese = true;
-                            } catch(ArrayIndexOutOfBoundsException e5) {
-                                try {
-                                    if(grid[row-1][col]!=empty && !weWinThese)
-                                        if(grid[row][col+1]!=empty)
-                                            weWinThese = true;
-                                } catch(ArrayIndexOutOfBoundsException e6) {
-                                    try {
-                                        if(grid[row+1][col]!=empty && !weWinThese)
-                                            if(grid[row][col-1]!=empty)
-                                                weWinThese = true;
-                                    } catch(ArrayIndexOutOfBoundsException e7) {
-                                        try {
-                                            if(grid[row+1][col]!=empty && !weWinThese)
-                                                if(grid[row][col+1]!=empty)
-                                                    weWinThese = true;
-                                        } catch(ArrayIndexOutOfBoundsException ignored) {}
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return weWinThese;
+        if(row == -1) return false;
+        return !hasEmptyNeighbor(row, col);
     }
     public boolean playerLost() {
         if(!playerWin() && move>=maxMove)

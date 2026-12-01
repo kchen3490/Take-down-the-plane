@@ -10,9 +10,21 @@ public class MainScreen extends RPGPanel implements ActionListener {
     private JPanel aboutPanel;
     private JLabel shopLabel;
     private JButton[] games;
+    private Image backgroundImage;
 
     MainScreen(int id, RPG game, double xScale, double yScale) {
         super(id, game, xScale, yScale);
+
+        int bgW = Math.max(1, (int)(xScale * 1920));
+        int bgH = Math.max(1, (int)(yScale * 1080));
+        Image rawBg = new ImageIcon(fileLocation + "MainScreen.png").getImage();
+        java.awt.image.BufferedImage bufferedBg = new java.awt.image.BufferedImage(
+                bgW, bgH, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = bufferedBg.createGraphics();
+        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g2d.drawImage(rawBg, 0, 0, bgW, bgH, null);
+        g2d.dispose();
+        backgroundImage = bufferedBg;
 
         setLayout(null);
 
@@ -207,8 +219,6 @@ public class MainScreen extends RPGPanel implements ActionListener {
     }
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        ImageIcon map = new ImageIcon(new ImageIcon(fileLocation+"MainScreen.png").getImage().
-                getScaledInstance((int)(xScale*1920),(int)(yScale*1080),Image.SCALE_SMOOTH));
-        g.drawImage(map.getImage(),0,0,null);
+        g.drawImage(backgroundImage, 0, 0, null);
     }
 }

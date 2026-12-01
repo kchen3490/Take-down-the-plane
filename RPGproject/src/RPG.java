@@ -48,10 +48,12 @@ public class RPG {
         screen0 = new MainScreen(0, this, xScale, yScale);
 
         frame = new JFrame("RPG");
+        frame.setUndecorated(true);
         frame.setSize(width,height);
         frame.setResizable(false);
         frame.setAlwaysOnTop(true);
-        frame.setLocationRelativeTo(null);
+        frame.setLocation(0, 0);
+        frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setContentPane(screen0);
         frame.setVisible(true);
