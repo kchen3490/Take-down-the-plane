@@ -4,9 +4,9 @@ Welcome to "Take down the plane" by Weijie Ye and Kai Chen!
 
 We utilized the Java Swing library to create a mouse-based clicking application for our Java-based computer science class on advanced object oriented design. We started this project together in 2022 from March 24th to May 15th.
 
-To run the application, please visit https://www.oracle.com/java/technologies/javase/jdk18-archive-downloads.html and download the Java SE Development Kit 18.0.1.1 on whichever OS you're on.
+To run the application, please visit our [Azure container app](https://take-down-the-plane.graywave-eccf10a9.eastus.azurecontainerapps.io/).
 
-Once you have the JDK, Resources folder, and the exe file downloaded, run the exe file, and we hope you enjoy!
+Once the game loads, we hope you enjoy!
 
 
 # The Menu
