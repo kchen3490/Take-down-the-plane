@@ -45,10 +45,15 @@ jobs:
           subscription-id: ${{ secrets.TAKEDOWNTHEPLANE_AZURE_SUBSCRIPTION_ID }}
 
       - name: Deploy container image to Azure Container App
-        uses: azure/container-apps-deploy-action@v2
-        with:
-          containerAppName: take-down-the-plane
-          resourceGroup: EastUS-rg
-          imageToDeploy: ghcr.io/kchen3490/take-down-the-plane:${{ github.sha }}
-          ingress: external
-          targetPort: 8080
+        run: |
+          az config set extension.use_dynamic_install=yes_without_prompt
+          az extension add --name containerapp --upgrade
+          az containerapp update \
+            --name take-down-the-plane \
+            --resource-group EastUS-rg \
+            --container-name bootstrap-container-pre-deployment \
+            --image "ghcr.io/kchen3490/take-down-the-plane:${{ github.sha }}" \
+            --cpu 0.5 \
+            --memory 1Gi \
+            --min-replicas 0 \
+            --max-replicas 1
